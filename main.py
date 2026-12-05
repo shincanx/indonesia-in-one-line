@@ -43,6 +43,12 @@ def main() -> int:
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(text)
+    with open(out_path, "r", encoding="utf-8") as fh:
+        written = fh.read()
+    if written != text:
+        print(f"read-back mismatch: entry.txt holds {len(written)} chars, "
+              f"expected {len(text)}", file=sys.stderr)
+        return 1
     print(f"wrote {len(text)} chars to {out_path}")
     return 0
 
